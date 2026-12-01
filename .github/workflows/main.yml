@@ -105,7 +105,7 @@ jobs:
           DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
         run: |
           docker run -d \
-            -p 8080:8080 \
+            -p 8080:8000 \
             --ipc="host" \
             --name=networksecurity \
             -e AWS_ACCESS_KEY_ID \
