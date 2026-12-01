@@ -27,7 +27,8 @@ from sklearn.ensemble import (
 import mlflow
 
 import dagshub
-dagshub.init(repo_owner='HarshSharma17', repo_name='networksecurity', mlflow=True)
+
+DAGSHUB_INITIALIZED = False
 
 class ModelTrainer:
     def __init__(self,model_trainer_config:ModelTrainerConfig,data_transformation_artifact:DataTransformationArtifact):
@@ -37,23 +38,43 @@ class ModelTrainer:
         except Exception as e:
             raise NetworkSecurityException(e,sys)
         
-    def track_mlflow(self,best_model,classificationmetric):
+    
+    def track_mlflow(self, best_model, classificationmetric):
+        global DAGSHUB_INITIALIZED
+
+        # Check whether DagsHub authentication is available
+        dagshub_token = os.getenv("DAGSHUB_USER_TOKEN")
+
+        if not dagshub_token:
+            logging.warning(
+                "DAGSHUB_USER_TOKEN not found. Skipping MLflow tracking."
+            )
+            return
+
+        # Initialize DagsHub only once
+        if not DAGSHUB_INITIALIZED:
+            dagshub.init(
+                repo_owner='HarshSharma17',
+                repo_name='networksecurity',
+                mlflow=True
+            )
+            DAGSHUB_INITIALIZED = True
+
         with mlflow.start_run():
-            f1_score=classificationmetric.f1_score
-            precision_score=classificationmetric.precision_score
-            recall_score=classificationmetric.recall_score
+            f1_score = classificationmetric.f1_score
+            precision_score = classificationmetric.precision_score
+            recall_score = classificationmetric.recall_score
 
-            
+            mlflow.log_metric("f1_score", f1_score)
+            mlflow.log_metric("precision", precision_score)
+            mlflow.log_metric("recall_score", recall_score)
 
-            mlflow.log_metric("f1_score",f1_score)
-            mlflow.log_metric("precision",precision_score)
-            mlflow.log_metric("recall_score",recall_score)
-            
             mlflow.sklearn.log_model(
                 sk_model=best_model,
                 artifact_path="model",
                 skops_trusted_types=["sklearn.tree._tree.Tree"]
             )
+
 
 
     def train_model(self,X_train,y_train,x_test,y_test):
@@ -122,7 +143,7 @@ class ModelTrainer:
         os.makedirs(model_dir_path,exist_ok=True)
 
         Network_Model=NetworkModel(preprocessor=preprocessor,model=best_model)
-        save_object(self.model_trainer_config.trained_model_file_path,obj=NetworkModel)
+        save_object(self.model_trainer_config.trained_model_file_path,obj=Network_Model)
         #model pusher
         save_object("final_model/model.pkl",best_model)
         
