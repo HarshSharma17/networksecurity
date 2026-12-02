@@ -1,10 +1,19 @@
 # 🛡️ Network Security - End-to-End Machine Learning Project
 
-\<p align="center">   \<b>An End-to-End Machine Learning Pipeline for Network Security and Phishing Data Classification\</b> \</p>
+<p align="center">
+  <b>An End-to-End Machine Learning Pipeline for Network Security and Phishing Data Classification</b>
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.13-blue?logo=python](https://img.shields.io/badge/Python-3.13-blue?logo=python)" />   \<img src="[https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-orange?logo=scikitlearn](https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-orange?logo=scikitlearn)" />   \<img src="[https://img.shields.io/badge/Database-MongoDB-green?logo=mongodb](https://img.shields.io/badge/Database-MongoDB-green?logo=mongodb)" />   \<img src="[https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi)" />   \<img src="[https://img.shields.io/badge/Experiment%20Tracking-MLflow-blue?logo=mlflow](https://img.shields.io/badge/Experiment%20Tracking-MLflow-blue?logo=mlflow)" />   \<img src="[https://img.shields.io/badge/Container-Docker-2496ED?logo=docker](https://img.shields.io/badge/Container-Docker-2496ED?logo=docker)" />   \<img src="[https://img.shields.io/badge/Cloud-AWS-FF9900?logo=amazonaws](https://img.shields.io/badge/Cloud-AWS-FF9900?logo=amazonaws)" />   \<img src="[https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?logo=githubactions](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?logo=githubactions)" /> \</p>
-
----
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.13-blue?logo=python" />
+  <img src="https://img.shields.io/badge/Scikit--Learn-orange?logo=scikitlearn" />
+  <img src="https://img.shields.io/badge/MongoDB-green?logo=mongodb" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi" />
+  <img src="https://img.shields.io/badge/MLflow-blue?logo=mlflow" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker" />
+  <img src="https://img.shields.io/badge/AWS-FF9900?logo=amazonaws" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions" />
+</p>
 
 ## 📌 Project Overview
 
