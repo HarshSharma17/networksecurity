@@ -7,7 +7,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 MONGODB_URI=os.getenv("MONGODB_URI")
-print(MONGODB_URI)
+if not MONGODB_URI:
+    raise ValueError("MONGODB_URI is not configured")
 
 import certifi
 ca = certifi.where()
